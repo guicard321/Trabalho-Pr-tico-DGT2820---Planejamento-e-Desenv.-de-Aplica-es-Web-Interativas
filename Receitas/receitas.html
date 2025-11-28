@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Receitas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        /* Ajuste extra para garantir que os cards não fiquem colados */
+        .card {
+            margin: 10px;
+        }
+    </style>
+</head>
+<body onload="preencheCatalogo()">
+
+    <main class="container-fluid bg-warning p-4">
+        
+        <h1 class="text-center mb-4">Catálogo de Receitas</h1>
+
+        <div class="d-flex flex-wrap justify-content-center" id="pnlCatalogo">
+            </div>
+
+    </main>
+
+    <script>
+        // h) Organizar os dados de receitas em um vetor de elementos JSON
+        const receitas = [
+            {
+                titulo: "Arroz Carreteiro",
+                imagem: "arroz.jpg", // Substitua por "arroz.png"
+                preparo: "Cozinhe a charque na pressão por 20 minutos para amaciar. Refogue cebola, alho e pimentão no óleo. Acrescente a charque e frite até dourar. Adicione os tomates e o arroz, misturando bem. Dissolva o MAGGI Caldo Carne em 3 xícaras de água quente e coloque sobre o arroz. Cozinhe em fogo médio. Finalize com cebolinha picada e sirva.",
+                ingredientes: [
+                    "500 g de charque (carne seca)",
+                    "1 colher (sopa) de óleo",
+                    "meia cebola média picada",
+                    "2 dentes de alho amassados",
+                    "meio pimentão verde picado",
+                    "4 tomates sem pele picados",
+                    "3 xícaras (chá) de água quente",
+                    "1 xícara (chá) de arroz",
+                    "1 envelope MAGGI® Caldo Carne Pó",
+                    "meio maço de cebolinha-verde picada"
+                ]
+            },
+            {
+                titulo: "Bolo de chocolate",
+                imagem: "bolo.jpg", // Substitua por "bolo.png"
+                preparo: "Em uma tigela, coloque 3 ovos, 1 e meia xícara de chá de açúcar, meia xícara de chá de óleo, 1 xícara de chá de chocolate em 70% cacau Dr. Oetker e 2 xícaras de chá de farinha de trigo. Misture delicadamente os ingredientes. Em seguida, adicione 1 xícara de chá de água quente, 1 colher de sopa de fermento em pó e bata até ficar homogêneo. Transfira a massa para uma forma untada e enfarinhada com uma mistura de farinha de trigo e chocolate em pó 70% cacau Dr. Oetker. Leve para assar em forno preaquecido a 180 graus Celsius por 40 minutos.",
+                ingredientes: [
+                    "3 ovos",
+                    "1 e meia xícara de chá de açúcar",
+                    "Meia xícara de chá de óleo",
+                    "1 xícara de chá de chocolate em pó 70%",
+                    "2 xícaras de chá de farinha de trigo",
+                    "1 xícara de chá de água quente",
+                    "1 colher de sopa de fermento em pó",
+                    "cobertura de chocolate a gosto"
+                ]
+            },
+            {
+                titulo: "Coxinha de Frango",
+                imagem: "coxinha.jpg", // Substitua por "coxinha.png"
+                preparo: "Prepare a massa fervendo leite, manteiga e caldo; junte a farinha, mexa até desgrudar, sove e reserve. Refogue cebola, tomate e frango, misture requeijão, modele as coxinhas, empane no leite e farinha de rosca, e frite até dourar.",
+                ingredientes: [
+                    "Para a massa:",
+                    "xícaras de farinha de trigo (420 gramas)",
+                    "xícaras de leite (720 mililitros)",
+                    "colheres de sopa de manteiga",
+                    "1 tablete de caldo de galinha",
+                    "1 colher de chá de sal",
+                    "Para o recheio",
+                    "500 gramas de peito de frango cozido e desfiado",
+                    "3 colheres de sopa de cheiro verde picado",
+                    "4 colheres de sopa de requeijão cremoso",
+                    "1 colher de sopa de azeite de oliva",
+                    "pimenta do reino",
+                    "sal",
+                    "Para empanar e fritar:",
+                    "½ xícara de leite (120 mililitros)",
+                    "1 xícara de farinha de rosca",
+                    "óleo para fritar"
+                ]
+            }
+        ];
+
+        // i) Implemente a função getListaIngredientes
+        function getListaIngredientes(receita) {
+            // a) Iniciar a lista com <ul>
+            const tagInicio = "<ul>";
+            const tagFim = "</ul>";
+
+            // b) Utilizar map e reduce para obter os <li>
+            const listaHtml = receita.ingredientes
+                .map(ingrediente => `<li>${ingrediente}</li>`)
+                .reduce((acumulador, item) => acumulador + item, "");
+
+            // c) Retornar a lista completa
+            return tagInicio + listaHtml + tagFim;
+        }
+
+        // i) Implemente a função getCard
+        function getCard(receita) {
+            // a) Utilizar substituição direta (template strings)
+            // b) Div com classe card e largura de 250px
+            // c) Imagem com classe card-img-top
+            // d) Div com classe card-body
+            // e) Título com classe card-title
+            // f) Div com classe card-text, lista de ingredientes, hr e preparo
+            return `
+                <div class="card" style="width: 250px;">
+                    <img src="${receita.imagem}" class="card-img-top" alt="${receita.titulo}">
+                    <div class="card-body">
+                        <h5 class="card-title text-center">${receita.titulo}</h5>
+                        <div class="card-text">
+                            ${getListaIngredientes(receita)}
+                            <hr>
+                            <p>${receita.preparo}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // j) Implemente a função preencheCatalogo
+        function preencheCatalogo() {
+            // a) Capturar o elemento pnlCatalogo
+            const pnlCatalogo = document.getElementById("pnlCatalogo");
+
+            // b) Obter o texto HTML para os painéis usando map e reduce
+            const htmlConteudo = receitas
+                .map(receita => getCard(receita))
+                .reduce((acumulador, card) => acumulador + card, "");
+
+            // c) Alterar o innerHTML de pnlCatalogo
+            pnlCatalogo.innerHTML = htmlConteudo;
+        }
+    </script>
+</body>
+</html>
