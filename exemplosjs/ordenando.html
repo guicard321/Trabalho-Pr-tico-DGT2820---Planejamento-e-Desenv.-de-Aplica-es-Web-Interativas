@@ -42,31 +42,29 @@
     </div>
 
     <script>
-        // Função Add: Adiciona valores à lista
+        
         function add() {
             const input = document.getElementById('valor');
             const lista = document.getElementById('valores');
             
-            if(input.value === "") return; // Evita adicionar vazio
+            if(input.value === "") return;
 
             const node = document.createElement("li");
             const textNode = document.createTextNode(input.value);
             node.appendChild(textNode);
             lista.appendChild(node);
             
-            input.value = ""; // Limpa o campo após adicionar
+            input.value = "";
             input.focus();
         }
 
-        // Função Ordenar: Aplica o algoritmo selecionado
         function ordenar() {
             const lista = document.getElementById('valores');
             const selecao = document.getElementById('algoritmo');
             
-            // Obtém os valores da lista e converte para inteiros (usando eval conforme solicitado)
             let vetor = Array.from(lista.children).map(item => eval(item.innerHTML));
 
-            const algoritmo = selecao.selectedIndex; // 0: Bubble, 1: Selection, 2: Quick
+            const algoritmo = selecao.selectedIndex; 
 
             switch (algoritmo) {
                 case 0:
@@ -80,21 +78,16 @@
                     break;
             }
 
-            // Gera novos itens usando map e reduce
             lista.innerHTML = vetor.map(val => `<li>${val}</li>`).reduce((acc, curr) => acc + curr, "");
         }
 
-        // Função Misturar: Embaralha a lista
         function misturar() {
             const lista = document.getElementById('valores');
             
-            // Obtém os valores da lista
             let vetor = Array.from(lista.children).map(item => eval(item.innerHTML));
 
-            // Aplica o shuffle
-            shuffle(vetor, vetor.length * 2); // Realiza trocas proporcionais ao tamanho do vetor
+            shuffle(vetor, vetor.length * 2); 
 
-            // Gera novos itens usando map e reduce
             lista.innerHTML = vetor.map(val => `<li>${val}</li>`).reduce((acc, curr) => acc + curr, "");
         }
     </script>

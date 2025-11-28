@@ -7,7 +7,6 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     
     <style>
-        /* Ajuste extra para garantir que os cards não fiquem colados */
         .card {
             margin: 10px;
         }
@@ -25,11 +24,10 @@
     </main>
 
     <script>
-        // h) Organizar os dados de receitas em um vetor de elementos JSON
         const receitas = [
             {
                 titulo: "Arroz Carreteiro",
-                imagem: "arroz.jpg", // Substitua por "arroz.png"
+                imagem: "arroz.jpg",
                 preparo: "Cozinhe a charque na pressão por 20 minutos para amaciar. Refogue cebola, alho e pimentão no óleo. Acrescente a charque e frite até dourar. Adicione os tomates e o arroz, misturando bem. Dissolva o MAGGI Caldo Carne em 3 xícaras de água quente e coloque sobre o arroz. Cozinhe em fogo médio. Finalize com cebolinha picada e sirva.",
                 ingredientes: [
                     "500 g de charque (carne seca)",
@@ -46,7 +44,7 @@
             },
             {
                 titulo: "Bolo de chocolate",
-                imagem: "bolo.jpg", // Substitua por "bolo.png"
+                imagem: "bolo.jpg",
                 preparo: "Em uma tigela, coloque 3 ovos, 1 e meia xícara de chá de açúcar, meia xícara de chá de óleo, 1 xícara de chá de chocolate em 70% cacau Dr. Oetker e 2 xícaras de chá de farinha de trigo. Misture delicadamente os ingredientes. Em seguida, adicione 1 xícara de chá de água quente, 1 colher de sopa de fermento em pó e bata até ficar homogêneo. Transfira a massa para uma forma untada e enfarinhada com uma mistura de farinha de trigo e chocolate em pó 70% cacau Dr. Oetker. Leve para assar em forno preaquecido a 180 graus Celsius por 40 minutos.",
                 ingredientes: [
                     "3 ovos",
@@ -61,7 +59,7 @@
             },
             {
                 titulo: "Coxinha de Frango",
-                imagem: "coxinha.jpg", // Substitua por "coxinha.png"
+                imagem: "coxinha.jpg",
                 preparo: "Prepare a massa fervendo leite, manteiga e caldo; junte a farinha, mexa até desgrudar, sove e reserve. Refogue cebola, tomate e frango, misture requeijão, modele as coxinhas, empane no leite e farinha de rosca, e frite até dourar.",
                 ingredientes: [
                     "Para a massa:",
@@ -85,29 +83,18 @@
             }
         ];
 
-        // i) Implemente a função getListaIngredientes
         function getListaIngredientes(receita) {
-            // a) Iniciar a lista com <ul>
             const tagInicio = "<ul>";
             const tagFim = "</ul>";
 
-            // b) Utilizar map e reduce para obter os <li>
             const listaHtml = receita.ingredientes
                 .map(ingrediente => `<li>${ingrediente}</li>`)
                 .reduce((acumulador, item) => acumulador + item, "");
 
-            // c) Retornar a lista completa
             return tagInicio + listaHtml + tagFim;
         }
 
-        // i) Implemente a função getCard
         function getCard(receita) {
-            // a) Utilizar substituição direta (template strings)
-            // b) Div com classe card e largura de 250px
-            // c) Imagem com classe card-img-top
-            // d) Div com classe card-body
-            // e) Título com classe card-title
-            // f) Div com classe card-text, lista de ingredientes, hr e preparo
             return `
                 <div class="card" style="width: 250px;">
                     <img src="${receita.imagem}" class="card-img-top" alt="${receita.titulo}">
@@ -123,17 +110,12 @@
             `;
         }
 
-        // j) Implemente a função preencheCatalogo
         function preencheCatalogo() {
-            // a) Capturar o elemento pnlCatalogo
             const pnlCatalogo = document.getElementById("pnlCatalogo");
-
-            // b) Obter o texto HTML para os painéis usando map e reduce
             const htmlConteudo = receitas
                 .map(receita => getCard(receita))
                 .reduce((acumulador, card) => acumulador + card, "");
 
-            // c) Alterar o innerHTML de pnlCatalogo
             pnlCatalogo.innerHTML = htmlConteudo;
         }
     </script>

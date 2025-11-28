@@ -43,8 +43,6 @@
             el: '#usuarios',
             data: function() {
                 return {
-                    // Colocamos os dados manualmente aqui. 
-                    // Assim o Vue não precisa de internet e o erro vai sumir.
                     users: [
                         {
                             "id": 1,
@@ -92,11 +90,9 @@
                 }
             },
             mounted: function() {
-                // Deixamos vazio, pois os dados já estão ali em cima
             },
             methods: {
-                loadUsers: function() {
-                    // Função mantida vazia para cumprir o requisito da estrutura
+                loadUsers: function() {                  
                 }
             }
         });
